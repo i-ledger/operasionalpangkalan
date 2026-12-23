@@ -6,18 +6,40 @@ function getAPIUrl(action) {
   return `${API_ENDPOINT}?action=${action}&id_spreadsheet=${id}`;
 }
 
-// ===== AUTO LOGOUT 5 MENIT TANPA AKTIVITAS =====
-(function () {
-  const HALAMAN_LOGIN = "login.html"; // sesuaikan dengan nama halaman login
-  const BATAS = 5 * 60 * 1000;
-  const KEY = "last_activity";
-  const sudahLogin = () => !!localStorage.getItem("id_spreadsheet");
+// ===== PENGATURAN SESI =====
+const HALAMAN_LOGIN = "login.html";   // sesuaikan dengan nama halaman login
+const VERSI_SESI = "2026-12-23";      // ganti kalau mau paksa logout semua lagi
+const MENIT_IDLE = 5;
 
-  if (!sudahLogin()) {          // halaman login / belum login
+function sudahLogin() {
+  return !!localStorage.getItem("id_spreadsheet");
+}
+
+function hapusSesi() {
+  localStorage.clear();
+  localStorage.setItem("versi_sesi", VERSI_SESI);
+}
+
+function logout() {
+  hapusSesi();
+  location.replace(HALAMAN_LOGIN);
+}
+
+// ===== PAKSA LOGOUT SESI LAMA (sekali saja) + AUTO LOGOUT =====
+(function () {
+  const KEY = "last_activity";
+
+  if (localStorage.getItem("versi_sesi") !== VERSI_SESI) {
+    if (sudahLogin()) { logout(); return; }
+    localStorage.setItem("versi_sesi", VERSI_SESI);
+  }
+
+  if (!sudahLogin()) {                 // halaman login / belum login
     localStorage.removeItem(KEY);
     return;
   }
 
+  const BATAS = MENIT_IDLE * 60 * 1000;
   let selesai = false, terakhirTulis = 0;
 
   // true = sesi sudah berakhir
@@ -26,14 +48,13 @@ function getAPIUrl(action) {
     const t = Number(localStorage.getItem(KEY));
     if (!sudahLogin() || (t && Date.now() - t >= BATAS)) {
       selesai = true;
-      localStorage.clear();
-      location.replace(HALAMAN_LOGIN);
+      logout();
     }
     return selesai;
   }
 
   function aktif() {
-    if (cek()) return;          // cek dulu, baru perpanjang
+    if (cek()) return;                 // cek dulu, baru perpanjang
     const now = Date.now();
     if (now - terakhirTulis < 1000) return;
     terakhirTulis = now;
