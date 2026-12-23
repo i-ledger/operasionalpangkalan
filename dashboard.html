@@ -23,52 +23,25 @@
       <button onclick="location.href='rekapoperasional.html'" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg shadow transition text-sm">📲 Rekap Operasional</button>
       <button onclick="location.href='rekapkeseluruhan.html'" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg shadow transition text-sm">💾 Rekap Global Operasional</button>
       <button onclick="location.href='Combowombo.html'" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg shadow transition text-sm">💻 Rekap SA Sim3lon, Jadwal Harian dan Pengiriman</button>
-      <button onclick="location.href='brimola.html'" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg shadow transition text-sm">💸 Brimola Agen dan Pangkalan</button>  
+      <button onclick="location.href='brimola.html'" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg shadow transition text-sm">💸 Brimola Agen dan Pangkalan</button>
       <button onclick="location.href='datakaryawan.html'" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg shadow transition text-sm">👥 Pos Pembayaran</button>
-      <button onclick="location.href='dbpangkalan.html'" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg shadow transition text-sm">💱Data Pangkalan Harga Refill dan Bagi Hasil</button>
-
-      
+      <button onclick="location.href='dbpangkalan.html'" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg shadow transition text-sm">💱 Data Pangkalan Harga Refill dan Bagi Hasil</button>
     </div>
 
     <!-- Aksi Form -->
-    <div class="flex flex-col sm:flex-row gap-3 justify-center mb-2">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center mb-2">
       <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm shadow w-full sm:w-auto" onclick="location.href='index.html'">📝 Form Bukti TF Pangkalan</button>
-      <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm shadow w-full sm:w-auto" onclick="location.href='https://i-shipping.pages.dev/masterdataishiping.html'">
- 🔑 Master Data i-shipping
-      </div>
-    <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm shadow w-full sm:w-auto" onclick="location.href='masterrekapdata.html'">
- 🔑 Master Data Bukti TF Pangkalan
+      <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm shadow w-full sm:w-auto" onclick="location.href='https://i-shipping.pages.dev/masterdataishiping.html'">🔑 Master Data i-shipping</button>
+      <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm shadow w-full sm:w-auto" onclick="location.href='masterrekapdata.html'">🔑 Master Data Bukti TF Pangkalan</button>
+    </div>
   </div>
 
+  <script src="config.js?v=2"></script>
   <script>
-    const id_spreadsheet = localStorage.getItem("id_spreadsheet");
-    const nama_pt = localStorage.getItem("nama_pt");
-    const loggedIn = localStorage.getItem("loggedIn");
-
-    if (loggedIn !== "true" || !id_spreadsheet) {
-      window.location.href = 'login.html';
+    if (localStorage.getItem("loggedIn") !== "true" || !sudahLogin()) {
+      location.replace("login.html");
     }
-
-    document.getElementById("ptName").textContent = nama_pt || "-";
-
-    function logout() {
-      localStorage.clear();
-      window.location.href = "login.html";
-    }
-
-    function copyLink() {
-      const link = `${window.location.origin}/index.html`;
-      navigator.clipboard.writeText(link).then(() => {
-        const msg = document.getElementById('copy-msg');
-        msg.classList.remove('hidden');
-        setTimeout(() => msg.classList.add('hidden'), 2000);
-      });
-    }
-
-    setTimeout(() => {
-      localStorage.clear();
-      window.location.href = "login.html";
-    }, 5 * 60 * 1000);
+    document.getElementById("ptName").textContent = localStorage.getItem("nama_pt") || "-";
   </script>
 </body>
 </html>
